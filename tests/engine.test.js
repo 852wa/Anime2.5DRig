@@ -77,7 +77,7 @@ for (const x of [-1, 0, 1]) for (const y of [-1, 0, 1]) for (const z of [-1, 1])
 const width = L => { let a = 1e9, b = -1e9; for (let k = 0; k < L.cur.length; k += 2) { a = Math.min(a, L.cur[k]); b = Math.max(b, L.cur[k]); } return b - a; };
 D.settle(); pose({ angleX: 1 });
 const left = width(named('eyewhite_l')), right = width(named('eyewhite_2_r'));
-assert.ok(right < left * 0.85, 'the far eye is foreshortened (' + left.toFixed(1) + ' / ' + right.toFixed(1) + ')');
+assert.ok(right < left * 0.97 && right > left * 0.75, 'the far eye is slightly narrower, not squashed (' + left.toFixed(1) + ' / ' + right.toFixed(1) + ')');
 pose({ angleX: 1, volume: 0 }); assert.ok(Math.abs(width(named('eyewhite_l')) - width(named('eyewhite_2_r'))) < 0.1, 'volume 0 is flat');
 // Seams: iris and eye white stay together on the relief at every angle.
 const q = [0, 0], r = [0, 0]; D.begin(Object.assign({}, REST, { angleX: 1, angleY: -1 }));
