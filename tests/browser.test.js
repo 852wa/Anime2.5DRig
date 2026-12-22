@@ -169,7 +169,7 @@ document.getElementById('run').addEventListener('click',async()=>{
       assert(/^video\//.test(video.type)&&video.size>1000,'video file is produced ('+video.type+', '+video.size+' bytes)');
       if(formats[0].alpha){
         try{const img=await decodeFirstFrame(video);let visible=0;for(let i=3;i<img.data.length;i+=4)if(img.data[i]>200)visible++;
-          assert(img.data[3]<10&&visible>100,'recorded WebM keeps the transparent background');}
+          assert(img.data[127*4+3]<10&&img.data[127*128*4+3]<10&&visible>100,'recorded WebM keeps the transparent background');}
         catch(err){note('video decode check skipped: '+err.message);}
       }
       click('btnPause');
@@ -181,7 +181,7 @@ document.getElementById('run').addEventListener('click',async()=>{
     assert(d.getElementById('modelName').textContent==='test.psd'&&d.getElementById('drop').classList.contains('hidden'),'invalid PSD preserves the current model');
     select(d.getElementById('fileInput'),file);click('btnCancelLoad');await settle();
     assert(d.getElementById('appStatus').textContent.includes('中止')&&d.getElementById('drop').classList.contains('hidden'),'cancel preserves the current model');
-    const gl=d.getElementById('cv').getContext('webgl');assert(gl.getError()===gl.NO_ERROR,'rendering has no WebGL errors');
+    const gl=d.getElementById('cv').getContext('webgl2');assert(gl.getError()===gl.NO_ERROR,'rendering has no WebGL errors');
     click('tgBlink');click('tgRand');   // keep the eyes open and still for the pixel checks below
     const contextExtension=gl.getExtension('WEBGL_lose_context');
     if(contextExtension){
