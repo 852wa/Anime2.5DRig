@@ -11,7 +11,7 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><div><h1>Anime2.5DRig</h1><span>2.5D AVATAR STUDIO · <span id="appVersion">v2.0</span></span></div></div>
+  <div class="brand"><span class="brand-mark" aria-hidden="true">A</span><div><h1>Anime2.5DRig</h1><span>2.5D AVATAR STUDIO · <span id="appVersion">v3.0</span></span></div></div>
   <div class="sample-actions" role="group" aria-label="サンプルを読み込む">
     <button class="btn" type="button" data-sample="A" title="sample2.psd を読み込む">サンプルA</button>
     <button class="btn" type="button" data-sample="B" title="sample.psd を読み込む">サンプルB</button>
@@ -100,6 +100,7 @@
       <div class="row"><label>角度 X</label><input type="range" id="pAngleX" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>角度 Y</label><input type="range" id="pAngleY" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>角度 Z</label><input type="range" id="pAngleZ" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
+      <div class="row"><label>立体感</label><input type="range" id="pVolume" min="0" max="1.5" step="0.01" value="1"><span class="val"></span></div>
     </section>
     <section class="sec" data-sec="eyes"><h2>目</h2>
       <div class="row"><label>左目の開き</label><input type="range" id="pEyeL" min="0" max="1" step="0.01" value="1"><span class="val"></span></div>
@@ -122,6 +123,7 @@
     <section class="sec" data-sec="mouth"><h2>口</h2>
       <div class="row"><label>開き</label><input type="range" id="pMouthOpen" min="0" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>形（笑い）</label><input type="range" id="pMouthForm" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
+      <div class="row"><label>横幅（お↔い）</label><input type="range" id="pMouthWide" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>閉じ口 上下</label><input type="range" id="pMouthCY" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>閉じやすさ</label><input type="range" id="pMouthEase" min="0" max="1" step="0.01" value="0.72"><span class="val"></span></div>
       <div class="row"><label>閉じ口 角度</label><input type="range" id="pMouthCAng" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
@@ -135,6 +137,7 @@
       <div class="row"><label>ブロック右</label><input type="range" id="pBangR" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
     </section>
     <section class="sec" data-sec="body"><h2>体・物理</h2>
+      <div class="row"><label>体の向き</label><input type="range" id="pBodyTurn" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>体の傾き</label><input type="range" id="pBody" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>腕の高さ</label><input type="range" id="pArmY" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
       <div class="row"><label>腕位置補正</label><input type="range" id="pArmPos" min="-1" max="1" step="0.01" value="0"><span class="val"></span></div>
@@ -143,6 +146,7 @@
       <div class="row"><label>後髪の揺れ</label><input type="range" id="pPhysAmp" min="0" max="3" step="0.01" value="2"><span class="val"></span></div>
       <div class="row"><label>後髪柔らかさ</label><input type="range" id="pSoft" min="0" max="3" step="0.01" value="2"><span class="val"></span></div>
       <div class="row"><label>小物の揺れ</label><input type="range" id="pAccAmp" min="0" max="3" step="0.01" value="1"><span class="val"></span></div>
+      <div class="row"><label>風</label><input type="range" id="pWind" min="0" max="3" step="0.01" value="1"><span class="val"></span></div>
     </section>
     <section class="sec" data-sec="anchors"><h2>アンカー（基準点）</h2>
       <p class="section-hint">目・口・首などの自動検出位置がずれているときに、プレビュー上でドラッグして直せます。</p>
@@ -223,10 +227,15 @@
   <div class="dialog-body"><table class="shortcut-table" id="shortcutTable"></table></div>
 </div></div>
 <script src="lib/ag-psd.min.js"></script>
+<script src="lib/shapes.js"></script>
 <script src="lib/rigger.js"></script>
 <script src="lib/genericparts.js"></script>
 <script src="lib/runtime.js"></script>
 <script src="lib/face-features.js"></script>
+<script src="lib/mesh.js"></script>
+<script src="lib/hair.js"></script>
+<script src="lib/deformer.js"></script>
+<script src="lib/motion.js"></script>
 <script src="lib/renderer.js"></script>
 <script src="lib/devices.js"></script>
 <script src="lib/recorder.js"></script>
